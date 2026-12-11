@@ -1,0 +1,84 @@
+{
+  "name": "pongsakul-desktop",
+  "productName": "Pongsakul Calculator",
+  "version": "1.0.0",
+  "description": "โปรแกรมคำนวณราคาแผ่นพื้นสำเร็จรูป Hollow Core และประมาณราคาจากเอกสาร — พงษ์สกุลฮาร์ดแวร์",
+  "author": "Pongsakul Hardware Co., Ltd.",
+  "private": true,
+  "main": "dist-electron/main/main.cjs",
+  "scripts": {
+    "postinstall": "node scripts/copy-tessdata.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build:renderer": "vite build",
+    "build:main": "node scripts/build-main.mjs",
+    "build": "npm run build:renderer && npm run build:main",
+    "dist": "npm run build && electron-builder --win --x64",
+    "test": "tsx tests/engine.test.ts && tsx tests/parser.test.ts && tsx tests/store.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/tha": "^1.0.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "firebase": "^12.13.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "build": {
+    "appId": "com.pongsakul.calculator",
+    "productName": "Pongsakul Calculator",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/tessdata",
+        "to": "tessdata"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pongsakul คำนวณราคา",
+      "artifactName": "Pongsakul-Calculator-Setup-${version}.${ext}"
+    },
+    "asar": false
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
